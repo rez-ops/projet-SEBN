@@ -1,0 +1,134 @@
+<nav class="navbar" *ngIf="isLoggedIn()">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-brand">
+      <a routerLink="/home" class="logo-link" (click)="onNavigate()">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <span class="material-symbols-outlined">school</span>
+          </div>
+          <span class="app-name">Preuve De Formation</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Menu principal (desktop) - seulement 4 liens -->
+    <ul class="nav-menu">
+      <li class="nav-item" *ngFor="let item of navItems">
+        <a 
+          [routerLink]="item.path" 
+          class="nav-link" 
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <span class="material-symbols-outlined icon">{{ item.icon }}</span>
+          <span class="link-text">{{ item.title }}</span>
+          <span class="active-indicator"></span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Menu utilisateur -->
+    <div class="user-section">
+      <div class="user-profile" (click)="toggleDropdown()" [class.active]="isDropdownOpen">
+        <div class="avatar">
+          <span class="material-symbols-outlined">account_circle</span>
+        </div>
+        <div class="user-info">
+          <span class="username">{{ getDisplayName() }}</span>
+          <span class="user-role">
+            {{ getRoleDisplay(currentUser.role) }}
+          </span>
+        </div>
+        <span class="material-symbols-outlined dropdown-icon">expand_more</span>
+        
+        <!-- Dropdown menu -->
+        <div class="dropdown-menu" [class.show]="isDropdownOpen">
+          <div class="dropdown-header">
+            <div class="dropdown-avatar">
+              <span class="material-symbols-outlined">account_circle</span>
+            </div>
+            <div class="dropdown-user-info">
+              <span class="dropdown-username">{{ getDisplayName() }}</span>
+              <span class="dropdown-userrole">{{ getRoleDisplay(currentUser.role) }}</span>
+              <small class="dropdown-matricule" *ngIf="currentUser.matricule">
+                Matricule: {{ currentUser.matricule }}
+              </small>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <a routerLink="/profile" class="dropdown-item" (click)="onNavigate()">
+            <span class="material-symbols-outlined">person</span>
+            <span>Mon Profil</span>
+          </a>
+          <a routerLink="/settings" class="dropdown-item" (click)="onNavigate()">
+            <span class="material-symbols-outlined">settings</span>
+            <span>Paramètres</span>
+          </a>
+          <div class="divider"></div>
+          <a (click)="logout()" class="dropdown-item logout">
+            <span class="material-symbols-outlined">logout</span>
+            <span>Déconnexion</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+      <span class="material-symbols-outlined">
+        {{ isMobileMenuOpen ? 'close' : 'menu' }}
+      </span>
+    </div>
+
+    <!-- Menu mobile overlay -->
+    <div class="mobile-menu-overlay" [class.open]="isMobileMenuOpen" (click)="toggleMobileMenu()"></div>
+
+    <!-- Menu mobile content -->
+    <div class="mobile-menu-content" [class.open]="isMobileMenuOpen">
+      <div class="mobile-menu-header">
+        <div class="mobile-user-profile">
+          <div class="mobile-avatar">
+            <span class="material-symbols-outlined">account_circle</span>
+          </div>
+          <div class="mobile-user-info">
+            <span class="mobile-username">{{ getDisplayName() }}</span>
+            <span class="mobile-userrole">{{ getRoleDisplay(currentUser.role) }}</span>
+            <small class="mobile-matricule" *ngIf="currentUser.matricule">
+              Matricule: {{ currentUser.matricule }}
+            </small>
+          </div>
+        </div>
+      </div>
+      
+      <ul class="mobile-nav-list">
+        <li *ngFor="let item of navItems">
+          <a 
+            [routerLink]="item.path" 
+            class="mobile-nav-link"
+            (click)="onNavigate()"
+            [class.active]="isActive(item.path)"
+          >
+            <span class="material-symbols-outlined">{{ item.icon }}</span>
+            <span>{{ item.title }}</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="mobile-menu-footer">
+        <a routerLink="/profile" class="mobile-footer-link" (click)="onNavigate()">
+          <span class="material-symbols-outlined">person</span>
+          <span>Mon Profil</span>
+        </a>
+        <a routerLink="/settings" class="mobile-footer-link" (click)="onNavigate()">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Paramètres</span>
+        </a>
+        <a (click)="logout()" class="mobile-footer-link logout">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

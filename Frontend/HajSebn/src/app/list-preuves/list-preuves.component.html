@@ -1,0 +1,169 @@
+<div class="preuves-container">
+  <!-- Indicateur de chargement -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p>Chargement de vos preuves...</p>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage && !isLoading" class="alert alert-warning" role="alert">
+    <span class="material-symbols-outlined">warning</span>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Vue liste des thèmes -->
+  <div *ngIf="!themeSelectionne && !isLoading && !errorMessage" class="themes-grid">
+    <h2>Mes Preuves de Formation</h2>
+    <p class="subtitle">Formateur: {{ getFormateurName() }}</p>
+    <p class="subtitle">Sélectionnez un thème pour voir vos preuves</p>
+
+    <div class="theme-cards">
+      <div *ngFor="let theme of themes" class="theme-card" 
+           [style.background]="getThemeColor(theme.idtheme)"
+           (click)="selectionnerTheme(theme)">
+        <span class="material-symbols-outlined icon">{{ getThemeIcon(theme.idtheme) }}</span>
+        <h3>{{ theme.nomtheme }}</h3>
+        <div class="badge">{{ getNombrePreuvesParTheme(theme.idtheme) }} preuve(s)</div>
+      </div>
+    </div>
+
+    <div *ngIf="preuves.length === 0" class="empty-state">
+      <p>Vous n'avez créé aucune preuve de formation pour le moment.</p>
+    </div>
+  </div>
+
+  <!-- Vue détail des preuves par thème -->
+  <div *ngIf="themeSelectionne && !preuveSelectionnee && !isLoading" class="preuves-list">
+    <button class="back-button" (click)="retourListe()">
+      <span class="material-symbols-outlined">arrow_back</span> Retour
+    </button>
+
+    <h2>Mes preuves pour {{ themeSelectionne.nomtheme }}</h2>
+    
+    <div class="preuve-cards">
+      <div *ngFor="let preuve of getPreuvesByTheme(themeSelectionne.idtheme)" 
+           class="preuve-card" 
+           (click)="selectionnerPreuve(preuve)">
+        <div class="preuve-header">
+          <span class="material-symbols-outlined" [style.color]="getThemeColor(themeSelectionne.idtheme)">
+            {{ getThemeIcon(themeSelectionne.idtheme) }}
+          </span>
+          <h3>{{ preuve.nompreuve }}</h3>
+        </div>
+        
+        <div class="preuve-details">
+          <div class="detail-item">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span>{{ preuve.datecreation | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="material-symbols-outlined">location_on</span>
+            <span>{{ getZoneName(preuve.idzone) }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="material-symbols-outlined">group</span>
+            <span>{{ preuve.operateurs ? preuve.operateurs.length : 0 }} opérateur(s)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="getPreuvesByTheme(themeSelectionne.idtheme).length === 0" class="empty-state">
+      <p>Aucune preuve pour ce thème</p>
+    </div>
+  </div>
+
+  <!-- Vue détail d'une preuve avec opérateurs -->
+  <div *ngIf="preuveSelectionnee && !isLoading" class="operateurs-list">
+    <button class="back-button" (click)="retourPreuves()">
+      <span class="material-symbols-outlined">arrow_back</span> Retour
+    </button>
+
+    <h2>{{ preuveSelectionnee.nompreuve }}</h2>
+    <div class="preuve-info">
+      <span>Créée le: {{ preuveSelectionnee.datecreation | date:'dd/MM/yyyy' }}</span>
+      <span>Zone: {{ getZoneName(preuveSelectionnee.idzone) }}</span>
+    </div>
+
+    <div class="table-container">
+      <table class="operateurs-table" *ngIf="preuveSelectionnee.operateurs && preuveSelectionnee.operateurs.length > 0">
+        <thead>
+          <tr>
+            <th>Matricule</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Groupe</th>
+            <th>Poste</th>
+            <th>1ère confirmation</th>
+            <th>2ème confirmation</th>
+            <th>3ème confirmation</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let operateur of preuveSelectionnee.operateurs">
+            <td>{{ operateur.matricule }}</td>
+            <td>{{ operateur.nom }}</td>
+            <td>{{ operateur.prenom }}</td>
+            <td>{{ operateur.groupe }}</td>
+            <td>{{ operateur.poste }}</td>
+            <td>
+              <label class="checkbox-container">
+                <input type="checkbox" [checked]="operateur.niveaux.premier.valide" 
+                       (change)="validerNiveau(preuveSelectionnee, operateur, 'premier')">
+                <span class="checkmark"></span>
+                {{ operateur.niveaux.premier.date || '' }}
+              </label>
+            </td>
+            <td>
+              <label class="checkbox-container">
+                <input type="checkbox" [checked]="operateur.niveaux.deuxieme.valide" 
+                       (change)="validerNiveau(preuveSelectionnee, operateur, 'deuxieme')">
+                <span class="checkmark"></span>
+                {{ operateur.niveaux.deuxieme.date || '' }}
+              </label>
+            </td>
+            <td>
+              <label class="checkbox-container">
+                <input type="checkbox" [checked]="operateur.niveaux.troisieme.valide" 
+                       (change)="validerNiveau(preuveSelectionnee, operateur, 'troisieme')">
+                <span class="checkmark"></span>
+                {{ operateur.niveaux.troisieme.date || '' }}
+              </label>
+            </td>
+            <td>
+              <button class="action-btn delete" (click)="supprimerOperateur(preuveSelectionnee, operateur)">
+                <span class="material-symbols-outlined">delete</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!preuveSelectionnee.operateurs || preuveSelectionnee.operateurs.length === 0" class="empty-state">
+        <p>Aucun opérateur n'a été ajouté à cette preuve</p>
+      </div>
+
+      <button class="add-btn" (click)="showOperateurForm = !showOperateurForm">
+        <span class="material-symbols-outlined">add</span> Ajouter un opérateur
+      </button>
+
+      <div *ngIf="showOperateurForm" class="operateur-form">
+        <h3>Ajouter un opérateur existant</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Matricule opérateur</label>
+            <input type="number" [(ngModel)]="nouveauOperateur.matricule" placeholder="1234">
+            <small>Saisissez le matricule d'un opérateur existant</small>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="cancel-btn" (click)="showOperateurForm = false">Annuler</button>
+          <button class="submit-btn" (click)="ajouterOperateur()">Ajouter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,127 @@
+<div class="auth-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="card auth-card shadow-lg border-0 rounded-4">
+          <div class="card-body p-4 p-md-5">
+
+            <div class="text-center mb-4">
+              <span class="material-symbols-outlined lock-icon">lock</span>
+              <h3 class="fw-semibold mb-1">Connexion</h3>
+              <p class="text-muted small mb-0">Accédez à votre espace</p>
+            </div>
+
+            <!-- Message d'erreur global -->
+            <div *ngIf="loginError" class="alert alert-danger" role="alert">
+              <span class="material-symbols-outlined">error</span>
+              {{ loginError }}
+            </div>
+
+            <!-- Boutons de démo (à enlever en production) -->
+            <div class="text-center mb-3" *ngIf="!isLoading">
+              <small class="text-muted d-block mb-2">Démo rapide:</small>
+              <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-primary" 
+                        (click)="fillDemoCredentials('admin')">
+                  Admin
+                </button>
+                <button type="button" class="btn btn-outline-secondary" 
+                        (click)="fillDemoCredentials('formateur')">
+                  Formateur
+                </button>
+              </div>
+            </div>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+              <!-- Nom d'utilisateur -->
+              <div class="form-floating mb-3">
+                <input
+                  type="text"
+                  id="username"
+                  class="form-control"
+                  placeholder="Nom d'utilisateur"
+                  formControlName="username"
+                  [class.is-invalid]="submitted && f['username'].invalid"
+                  autocomplete="username"
+                />
+                <label for="username">Nom d'utilisateur</label>
+                <div class="invalid-feedback" *ngIf="submitted && f['username'].errors">
+                  <div *ngIf="f['username'].errors['required']">Champ obligatoire</div>
+                  <div *ngIf="f['username'].errors['minlength']">Minimum 3 caractères</div>
+                  <div *ngIf="f['username'].errors['pattern']">
+                    Caractères autorisés : lettres, chiffres, ., _, -
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mot de passe -->
+              <div class="form-floating mb-3 position-relative">
+                <input
+                  [type]="isPasswordVisible ? 'text' : 'password'"
+                  id="password"
+                  class="form-control"
+                  placeholder="Mot de passe"
+                  formControlName="password"
+                  [class.is-invalid]="submitted && f['password'].invalid"
+                  autocomplete="current-password"
+                />
+                <label for="password">Mot de passe</label>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-link text-decoration-none toggle-password"
+                  (click)="togglePasswordVisibility()"
+                  [attr.aria-label]="isPasswordVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+                >
+                  <span class="material-symbols-outlined">
+                    {{ isPasswordVisible ? 'visibility_off' : 'visibility' }}
+                  </span>
+                </button>
+                <div class="invalid-feedback" *ngIf="submitted && f['password'].errors">
+                  <div *ngIf="f['password'].errors['required']">Champ obligatoire</div>
+                  <div *ngIf="f['password'].errors['minlength']">Minimum 6 caractères</div>
+                  <div *ngIf="f['password'].errors['pattern']">
+                    Doit contenir au moins une lettre et un chiffre
+                  </div>
+                </div>
+              </div>
+
+              <!-- Se souvenir de moi -->
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="rememberMe"
+                  formControlName="rememberMe"
+                />
+                <label class="form-check-label" for="rememberMe">
+                  Se souvenir de moi
+                </label>
+              </div>
+
+              <!-- Bouton de connexion -->
+              <button
+                class="btn btn-primary w-100 btn-gradient py-2"
+                type="submit"
+                [disabled]="isLoading"
+              >
+                <span *ngIf="!isLoading" class="d-flex align-items-center justify-content-center gap-2">
+                  <span class="material-symbols-outlined">login</span>
+                  Se connecter
+                </span>
+                <span *ngIf="isLoading" class="d-flex align-items-center justify-content-center gap-2">
+                  <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  Connexion...
+                </span>
+              </button>
+            </form>
+
+            <!-- Lien mot de passe oublié -->
+            <div class="text-center mt-3">
+              <a href="#" class="text-decoration-none small">Mot de passe oublié ?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

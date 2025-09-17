@@ -1,0 +1,68 @@
+<div class="container">
+  <h2>Liste des Formateurs</h2>
+  
+  <div class="controls">
+    <div class="filter-section">
+      <span>Filtrer par shift:</span>
+      <div class="shift-filters">
+        <button 
+          (click)="filterByShift(null)" 
+          [class.active]="selectedShift === null"
+          class="filter-btn">
+          Tous
+        </button>
+        <button 
+          *ngFor="let shift of shifts" 
+          (click)="filterByShift(shift.idshift)"
+          [class.active]="selectedShift === shift.idshift"
+          class="filter-btn"
+          [style.border-left-color]="getShiftColor(shift.idshift)">
+          {{ shift.nomshift }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="formateurs-grid">
+    <div *ngFor="let formateur of filteredFormateurs" class="formateur-card">
+      <div class="card-header">
+        <div class="avatar">{{ getInitials(formateur) }}</div>
+        <div class="shift-badge" [style.background-color]="getShiftColor(formateur.idshift)">
+          {{ getShiftName(formateur.idshift) }}
+          <div class="shift-hours">{{ getShiftHours(formateur.idshift) }}</div>
+        </div>
+      </div>
+      
+      <div class="card-body">
+        <h3 class="formateur-name">{{ getFullName(formateur) }}</h3>
+        <div class="formateur-details">
+          <div class="detail-item">
+            <span class="label">Matricule:</span>
+            <span class="value">{{ formateur.matricule }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Login:</span>
+            <span class="value">{{ formateur.login }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Rôle:</span>
+            <span class="value">{{ formateur.role }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Shift ID:</span>
+            <span class="value">{{ formateur.idshift }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-footer">
+        <div class="formateur-id">Formateur #{{ formateur.matricule }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredFormateurs.length === 0" class="empty-state">
+    <h3>Aucun formateur trouvé</h3>
+    <p>Aucun formateur ne correspond aux critères de filtrage.</p>
+  </div>
+</div>

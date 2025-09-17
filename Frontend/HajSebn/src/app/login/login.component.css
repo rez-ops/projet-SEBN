@@ -1,0 +1,73 @@
+/* src/app/login/login.component.css */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  /* Arrière-plan avec photo couvrant tout l'écran */
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), /* Overlay sombre pour la lisibilité */
+    url('https://fabskill.s3.eu-west-3.amazonaws.com/bus_cover/cropped/1015-1677576913.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* L'image reste fixe lors du scroll */
+}
+
+.auth-card {
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  background: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); /* Ombre plus prononcée */
+}
+
+.lock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #6c45bd, #322653);
+  box-shadow: 0 8px 20px rgba(50, 38, 83, 0.25);
+  margin-bottom: 10px;
+}
+
+.form-control {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.9); /* Légèrement transparent */
+}
+
+.form-control:focus {
+  border-color: #7b5bd6;
+  box-shadow: 0 0 0 0.25rem rgba(123, 91, 214, 0.15);
+  background: rgba(255, 255, 255, 1); /* Complètement opaque au focus */
+}
+
+.form-floating > label {
+  color: #6b7280;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #6b7280;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #6c45bd, #322653);
+  border: 0;
+  border-radius: 12px;
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.03);
+}
+
+.is-invalid.form-control {
+  border-color: #dc3545;
+}

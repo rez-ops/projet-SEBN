@@ -1,0 +1,82 @@
+<div class="home-container">
+  <div class="main-content">
+    <div class="welcome-card">
+      <h2>Bienvenue sur Preuve de Formation Platform</h2>
+      <p>Vous êtes connecté en tant que {{ userRole }}</p>
+      <p *ngIf="currentUser">Matricule: {{ currentUser.matricule }} - {{ currentUser.prenom }} {{ currentUser.nom }}</p>
+    </div>
+
+    <!-- Section des boutons principaux -->
+    <div class="action-buttons">
+      <button class="action-card list-card" routerLink="/preuves">
+        <span class="material-symbols-outlined">list_alt</span>
+        <h3>Liste des Preuves</h3>
+        <p>Consulter toutes les preuves de formation enregistrées</p>
+      </button>
+
+      <button class="action-card create-card" (click)="toggleForm()">
+        <span class="material-symbols-outlined">add_circle</span>
+        <h3>Créer une Preuve</h3>
+        <p>Enregistrer une nouvelle preuve de formation</p>
+      </button>
+    </div>
+
+    <!-- Formulaire de création -->
+    <div class="creation-form" *ngIf="showForm">
+      <h3><span class="material-symbols-outlined">description</span> Nouvelle Preuve de Formation</h3>
+      
+      <form [formGroup]="proofForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nompreuve">Nom de la preuve</label>
+            <input type="text" id="nompreuve" formControlName="nompreuve" class="modern-input" 
+                   placeholder="Nom de la preuve" required>
+          </div>
+
+          <div class="form-group">
+            <label for="idtheme">Thème de l'action</label>
+            <select id="idtheme" formControlName="idtheme" class="modern-select" required>
+              <option value="" disabled selected>Sélectionnez un thème</option>
+              <option *ngFor="let theme of themes" [value]="theme.idtheme">
+                {{ theme.nomtheme }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="idzone">Zone</label>
+            <select id="idzone" formControlName="idzone" class="modern-select" required>
+              <option value="" disabled selected>Sélectionnez une zone</option>
+              <option *ngFor="let zone of zones" [value]="zone.idzone">
+                {{ zone.nomzone }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="datecreation">Date et Heure</label>
+            <input type="datetime-local" id="datecreation" formControlName="datecreation" 
+                   class="modern-input" [value]="formatDateForInput(proofForm.value.datecreation)" required>
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="currentUser">
+          <label>Formateur</label>
+          <div class="formateur-info">
+            {{ currentUser.prenom }} {{ currentUser.nom }} (Matricule: {{ currentUser.matricule }})
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" (click)="toggleForm()">Annuler</button>
+          <button type="submit" class="submit-btn" [disabled]="proofForm.invalid || isSubmitting">
+            <span *ngIf="!isSubmitting">Enregistrer</span>
+            <span *ngIf="isSubmitting" class="spinner"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
